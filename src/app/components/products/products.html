@@ -1,0 +1,45 @@
+<h1>Total Order Price: {{ totalOrder }}</h1>
+<div class="mb-3">
+  <select class="form-select form-select-lg" name="" id="" [(ngModel)]="select">
+    <option *ngFor="let cat of categories" [value]="cat.id">
+      {{ cat.name }}
+    </option>
+  </select>
+</div>
+<div class="row row-cols-1 row-cols-md-4 g-4">
+  <ng-container
+    *ngFor="
+      let prd of products;
+      let i = index;
+      let c = count;
+      trackBy: trackitem
+    "
+  >
+    <div
+      class="col"
+      *ngIf="prd.quantity != 0 && (select == 0 || prd.catId == select)"
+    >
+      <div class="card">
+        <img [src]="prd.imgUrl" class="card-img-top" alt="..." />
+        <div
+          class="card-body"
+          [style.background-color]="prd.quantity == 0 ? 'yellow' : 'white'"
+        >
+          <h5 class="card-title">{{ prd.name }}</h5>
+          <p class="card-text">price is: {{ prd.price }}</p>
+          <p *ngIf="prd.quantity != 1; else Show" class="card-text">
+            quantity: {{ prd.quantity }}
+          </p>
+          <ng-template #Show><p>quantity last item</p></ng-template>
+          <input type="number" #countinput />
+          <button
+            (click)="buy(countinput.value, prd.price)"
+            class="btn btn-success"
+          >
+            buy
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
